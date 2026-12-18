@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICHRA Affordability &amp; DCFSA Calculator — 2026 &amp; 2027 Limits</title>
+<meta name="description" content="Check an ICHRA offer against the 9.96% (2026) and 10.22% (2027) affordability test, find the contribution that passes, estimate the premium tax credit and §4980H exposure, and compare the $7,500 DCFSA limit with the child and dependent care credit.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/ichra-dcfsa-calc/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="LoodaTools">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="ICHRA Affordability &amp; DCFSA Calculator (2026–2027)">
+<meta property="og:description" content="The 2026–2027 ICHRA affordability test (9.96% → 10.22%), the contribution that makes an offer pass, the premium tax credit a worker could claim instead, and the DCFSA vs child care credit election that saves the most.">
+<meta property="og:url" content="https://loodatools.com/ichra-dcfsa-calc/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/ichra-dcfsa-calc/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="ICHRA affordability and DCFSA calculator — 2026 and 2027 limits">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loodatools.com/ichra-dcfsa-calc/og.png">
+<meta name="twitter:title" content="ICHRA Affordability &amp; DCFSA Calculator (2026–2027)">
+<meta name="twitter:description" content="ICHRA affordability at 9.96% / 10.22%, the employer contribution needed, the PTC opt-out, and the $7,500 DCFSA election that saves the most.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='22' font-size='14' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3EHC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261218a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/ichra-dcfsa-calc/#app",
+      "name": "ICHRA Affordability & DCFSA Calculator",
+      "url": "https://loodatools.com/ichra-dcfsa-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "A browser-local calculator for two US employer benefit limits: the ICHRA affordability test for 2026 (9.96%) and 2027 (10.22%) with the employer contribution needed, the three ACA safe harbors, the premium tax credit an employee could claim by opting out, and §4980H exposure; and the dependent care FSA ($7,500 household limit for 2026–2027) optimizer, which compares the DCFSA exclusion with the child and dependent care credit and finds the election that saves the most.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "ICHRA affordability test against 9.96% (2026) and 10.22% (2027) of household income",
+        "Minimum employer contribution for an affordable offer, with headroom or shortfall",
+        "FPL, rate-of-pay and W-2 safe harbor checks with the 2026 and 2027 monthly FPL limits",
+        "Premium tax credit estimate if the employee opts out and the offer is unaffordable",
+        "Section 4980H(a) and (b) employer exposure with the 2026 and 2027 amounts",
+        "DCFSA limit stack: statutory $7,500 ($3,750 MFS), employer plan cap, expenses and earned income",
+        "Child and dependent care credit trade-off with the 2026 50%-to-20% rate schedule",
+        "Optimizer for the DCFSA election that minimizes federal, FICA and state tax"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "ICHRA Affordability & DCFSA Calculator", "item": "https://loodatools.com/ichra-dcfsa-calc/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is an ICHRA and how is affordability tested?", "acceptedAnswer": { "@type": "Answer", "text": "An Individual Coverage Health Reimbursement Arrangement is an employer-funded account that reimburses employees for individual-market health insurance and Medicare premiums instead of a group plan. For 2026 the offer is affordable when the employee's monthly required contribution — the lowest-cost Silver plan for self-only coverage in their rating area minus the employer's monthly ICHRA amount, is no more than 9.96% of 1/12 of household income (10.22% for 2027). The test always uses self-only coverage, the non-tobacco premium, and the lowest-cost (not second-lowest) Silver plan." } },
+        { "@type": "Question", "name": "What are the ACA affordability percentages for 2026 and 2027?", "acceptedAnswer": { "@type": "Answer", "text": "9.96% of household income for plan years beginning in 2026 (Rev. Proc. 2025-25) and 10.22% for plan years beginning in 2027 (Rev. Proc. 2026-26). The percentage is fixed on the first day of the plan year: a plan year that begins July 1, 2026 keeps 9.96% until it renews in July 2027." } },
+        { "@type": "Question", "name": "When can an employee decline an ICHRA and claim the premium tax credit?", "acceptedAnswer": { "@type": "Answer", "text": "Only when the ICHRA is not affordable for that month and the employee opts out of and waives future reimbursements. If the offer is affordable, the employee and their household cannot receive the premium tax credit, even if they decline the ICHRA. For the credit they also need household income at least 100% and not more than 400% of the federal poverty line (the enhanced range above 400% expired after 2025; lawfully present immigrants who are not eligible for Medicaid can qualify below 100%), and they must enroll in a Marketplace plan." } },
+        { "@type": "Question", "name": "How much must an employer contribute to make an ICHRA affordable?", "acceptedAnswer": { "@type": "Answer", "text": "Enough that the employee's share of the self-only lowest-cost Silver plan is at most the affordability percentage of 1/12 of household income. Minimum monthly contribution = lowest-cost Silver premium − (household income × 9.96% ÷ 12) for 2026, or × 10.22% ÷ 12 for 2027. Example: a $615 premium and $50,000 of income in 2027 gives a $425.83 limit, so the employer needs at least $189.17 a month. An employer can also rely on a safe harbor: $129.89 a month (2026) or $135.93 (2027) of employee cost at the FPL safe harbor." } },
+        { "@type": "Question", "name": "What are the three ICHRA affordability safe harbors?", "acceptedAnswer": { "@type": "Answer", "text": "FPL: the employee's share is no more than the affordability percentage of the federal poverty line for one person, divided by 12: $129.89 a month for 2026 and $135.93 for 2027 in the 48 states and DC ($162.26 and $169.91 Alaska; $149.31 and $156.37 Hawaii). Rate of pay: hourly rate × 130 hours × the percentage, or monthly salary × the percentage. W-2: Box 1 wages × the percentage ÷ 12. An employer may use any one of them for an employee; using one consistently is enough to avoid a §4980H payment even if the employee gets a premium tax credit." } },
+        { "@type": "Question", "name": "Does an unaffordable ICHRA trigger a §4980H penalty?", "acceptedAnswer": { "@type": "Answer", "text": "Only for an applicable large employer with 50 or more full-time equivalent employees, and only if a full-time employee is certified for a premium tax credit. Section 4980H(b) is $5,010 per employee for 2026 and $5,670 for 2027, capped at what §4980H(a) would be: ($3,340 or $3,780) × (full-time employees − 30)." } },
+        { "@type": "Question", "name": "Can an employer vary the ICHRA contribution between employees?", "acceptedAnswer": { "@type": "Answer", "text": "Only within a permitted class and on the same terms for everyone in it. The 11 classes include full-time, part-time, seasonal, salaried vs hourly, waiting-period, collective bargaining, location and a combination of them. Inside a class the contribution may vary with age (up to a 3:1 ratio between youngest and oldest, never decreasing with age) and with the number of dependents. When an employer also offers a traditional group plan to another class, the ICHRA class must meet a minimum size: 10 employees under 100 employees, 10% for 100–200, and 20 employees above 200." } },
+        { "@type": "Question", "name": "What is the DCFSA limit for 2026 and 2027?", "acceptedAnswer": { "@type": "Answer", "text": "$7,500 per household for 2026 and 2027 ($3,750 married filing separately). The One Big Beautiful Bill Act (P.L. 119-21 §70404) raised the IRC §129 exclusion from $5,000 ($2,500 MFS) beginning in 2026 (the first permanent increase since 1986) and did not index it, so it holds at $7,500 until Congress changes it. Your employer's plan must be amended to offer $7,500; a plan that still says $5,000 caps your election at $5,000." } },
+        { "@type": "Question", "name": "DCFSA or the child and dependent care credit — which is better?", "acceptedAnswer": { "@type": "Answer", "text": "Compare rates. A DCFSA saves your marginal federal rate plus 7.65% FICA (only 1.45% above the Social Security wage base) plus state tax; the credit is 50% of up to $3,000/$6,000 for 2026 and later, falling to 35% and then 20% as AGI rises. Every dollar excluded reduces the $3,000/$6,000 credit limit dollar for dollar (Form 2441 lines 27–31), so the first dollars compete at the credit rate and anything beyond the credit limit, or beyond $6,000, is pure DCFSA saving. For a household at a 22% bracket plus FICA, the DCFSA beats the credit; at low income with a 42%–50% credit rate, the credit can win and the DCFSA costs money." } },
+        { "@type": "Question", "name": "Can both spouses have a DCFSA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, but the $7,500 limit is per household, not per employee: the two elections together cannot exceed it (unless married filing separately, where the cap is $3,750). The exclusion is also limited to the lower of the two earned incomes, and all employer dependent care benefits count toward the same ceiling." } },
+        { "@type": "Question", "name": "What happens to unused DCFSA money?", "acceptedAnswer": { "@type": "Answer", "text": "It is forfeited. A dependent care FSA cannot carry over, though the plan may adopt a grace period of up to 2½ months after the plan year (for a calendar-year plan, expenses through March 15 of the next year). Care must be provided (and the expense incurred) before reimbursement, so prepaying next January's tuition in December does not use up a December balance." } },
+        { "@type": "Question", "name": "What expenses qualify for a DCFSA?", "acceptedAnswer": { "@type": "Answer", "text": "Care that lets you and your spouse work: daycare, preschool, before- and after-school care, a nanny, and summer day camp for a qualifying child under 13, or for a spouse or dependent of any age who is unable to care for themselves. Overnight camp, kindergarten and older tuition, and medical costs do not qualify. The care provider's name, address and tax ID are needed on the return." } },
+        { "@type": "Question", "name": "Is the ICHRA contribution taxed?", "acceptedAnswer": { "@type": "Answer", "text": "No. An ICHRA is not wages. Reimbursements for individual health insurance premiums and §213(d) medical expenses are excluded from the employee's income, and the employer deducts the contribution without paying the 7.65% employer Social Security and Medicare tax it would pay on the same dollars as salary." } },
+        { "@type": "Question", "name": "What does this calculator not do?", "acceptedAnswer": { "@type": "Answer", "text": "It estimates only. For ICHRA it models the federal affordability test, one safe harbor set, the premium tax credit at the applicable percentage table, and the §4980H(b) exposure; it does not decide classes, ACA reporting or state rules. For DCFSA it models the federal exclusion, FICA, federal and flat state tax and the child care credit; it does not model dependent-care FSAs that the employer discriminates against (the 55% average benefits test), itemized deductions, other credits, the disabled or student spouse deemed income, or state credits. It is not tax or legal advice." } }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<style id="ltb-css">
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-chips::-webkit-scrollbar-track{background:transparent}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:2px}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+@media (max-width:640px){.ltb{padding:0 14px}.ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}.ltb .ltb-lbl{font-size:11px}.ltb .ltb-a{font-size:12px;padding:6px 9px}}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
+</head>
+<body class="sbar-open">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">ICHRA &amp; DCFSA Calculator</a>
+    <nav>
+      <a href="#ichra">ICHRA</a>
+      <a href="#dcfsa">DCFSA</a>
+      <a href="#limits">Limits</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+<!-- ltb:nav -->
+<nav class="ltb" id="ltb-nav" aria-label="US payroll and benefits — related tools">
+<div class="ltb-in">
+<span class="ltb-lbl" data-ko="US payroll" data-en="US payroll">US payroll</span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/ichra-dcfsa-calc/" aria-current="page">ICHRA &amp; DCFSA</a>
+<a class="ltb-a" href="/payroll-change-workbench/">Payroll</a>
+<a class="ltb-a" href="/w2-vs-1099-cost/">W-2 vs 1099</a>
+<a class="ltb-a" href="/rsu-withholding-gap/">RSU gap</a>
+<a class="ltb-a" href="/schedule-1a-w4/">1-A &amp; W-4</a>
+</div>
+<a class="ltb-a ltb-hub" href="/en/">All tools</a>
+</div>
+</nav>
+<!-- /ltb:nav -->
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">US benefits compliance · 2026–2027 tax years</p>
+    <h1>ICHRA affordability and the DCFSA limit, worked out with numbers</h1>
+    <p class="lede"><strong>Short answer:</strong> an ICHRA is affordable when the employee's share of the lowest-cost Silver plan is no more than <strong>9.96%</strong> of household income for a 2026 plan year and <strong>10.22%</strong> for 2027. If it is not, the employee may waive the ICHRA and claim the premium tax credit. A dependent care FSA excludes up to <strong>$7,500</strong> per household in 2026 and 2027 ($3,750 married filing separately). Every excluded dollar also shrinks the child and dependent care credit, so the right election depends on your bracket and the credit rate.</p>
+    <p class="lede">Two planners share this page: an ICHRA affordability and contribution checker for employers and benefits advisers, and a DCFSA election optimizer for the household. Everything runs in your browser.</p>
+    <div class="badges">
+      <span class="badge">2026–2027 tax years</span>
+      <span class="badge">ICHRA 9.96% → 10.22%</span>
+      <span class="badge">DCFSA $7,500 household</span>
+      <span class="badge">No login · runs in your browser</span>
+    </div>
+  </section>
+
+<div class="ad-slot" data-ad-slot="top" hidden aria-label="Advertisement"></div>
+
+  <div class="tabbar" role="tablist" aria-label="Calculators">
+    <button class="tabbtn" id="tabIchra" type="button" role="tab" aria-selected="true" aria-controls="panelIchra"><span>ICHRA planner</span><span class="t-sub">Employer · affordability &amp; contribution</span></button>
+    <button class="tabbtn" id="tabDcfsa" type="button" role="tab" aria-selected="false" aria-controls="panelDcfsa" tabindex="-1"><span>DCFSA optimizer</span><span class="t-sub">Household · election vs care credit</span></button>
+  </div>
+
+  <!-- ══════════════════ ICHRA PANEL ══════════════════ -->
+  <div class="panel" id="panelIchra" role="tabpanel" aria-labelledby="tabIchra">
+
+  <section id="ichra" class="card" aria-labelledby="ichraTitle">
+    <div class="card-head">
+      <h2 id="ichraTitle">1 · ICHRA offer: affordability &amp; contribution</h2>
+      <div class="btns">
+        <button id="iSample" class="btn small" type="button">Try sample</button>
+        <button id="iReset" class="btn small ghost" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label for="iYear">Plan year</label>
+        <select id="iYear">
+          <option value="2026" selected>2026 plan year — 9.96%</option>
+          <option value="2027">2027 plan year — 10.22%</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="iIncome">Employee household income <span class="dim">(annual)</span></label>
+        <div class="money"><span>$</span><input id="iIncome" type="number" inputmode="numeric" min="0" step="1000" value="60000"></div>
+      </div>
+      <div class="field">
+        <label for="iSize">Household size <span class="dim">(for FPL / PTC)</span></label>
+        <input id="iSize" type="number" inputmode="numeric" min="1" max="12" step="1" value="1">
+      </div>
+      <div class="field">
+        <label for="iRegion">State poverty guidelines</label>
+        <select id="iRegion">
+          <option value="48" selected>48 states &amp; DC</option>
+          <option value="AK">Alaska</option>
+          <option value="HI">Hawaii</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="iLcsp">Lowest-cost Silver plan, self-only <span class="dim">(monthly)</span></label>
+        <div class="money"><span>$</span><input id="iLcsp" type="number" inputmode="decimal" min="0" step="10" value="600"></div>
+      </div>
+      <div class="field">
+        <label for="iMode">Contribution entered as</label>
+        <select id="iMode">
+          <option value="dollar" selected>Fixed dollars per month</option>
+          <option value="percent">% of the lowest-cost Silver premium</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="iContrib" id="iContribLabel">Employer ICHRA contribution <span class="dim">($ per month)</span></label>
+        <input id="iContrib" type="number" inputmode="decimal" min="0" step="10" value="300">
+      </div>
+      <div class="field">
+        <label for="iSlcsp">Benchmark (2nd-lowest) Silver, self-only <span class="dim">(optional, monthly)</span></label>
+        <div class="money"><span>$</span><input id="iSlcsp" type="number" inputmode="decimal" min="0" step="10" placeholder="same as LCSP"></div>
+      </div>
+      <div class="field">
+        <label for="iHourly">Hourly rate <span class="dim">(optional — rate-of-pay safe harbor)</span></label>
+        <div class="money"><span>$</span><input id="iHourly" type="number" inputmode="decimal" min="0" step="0.5" placeholder="e.g. 20"></div>
+      </div>
+      <div class="field">
+        <label for="iFt">Full-time employees <span class="dim">(ALE check)</span></label>
+        <input id="iFt" type="number" inputmode="numeric" min="0" step="1" value="60">
+      </div>
+      <div class="field">
+        <label for="iPtc">Employees expected to claim the PTC <span class="dim">(if unaffordable)</span></label>
+        <input id="iPtc" type="number" inputmode="numeric" min="0" step="1" value="1">
+      </div>
+      <div class="field">
+        <label>Reference for this year</label>
+        <p class="readout" id="iYearNote">—</p>
+      </div>
+    </div>
+    <p class="hint">The affordability test uses the <strong>lowest-cost Silver</strong> plan, self-only, non-tobacco, in the employee's rating area, not the plan they actually buy. The premium tax credit estimate uses the <strong>benchmark (second-lowest-cost Silver)</strong> plan. If you leave the benchmark blank the tool uses the same figure for both.</p>
+  </section>
+
+  <section id="ichra-results" class="card" aria-labelledby="ichraResTitle">
+    <h2 id="ichraResTitle" class="hidden">ICHRA result</h2>
+    <div class="verdict ok" id="iVerdict">
+      <span class="vtag" id="iVerdictTag">Affordable</span>
+      <p class="verdict-big" id="iVerdictBig">—</p>
+      <p class="verdict-sub" id="iVerdictSub">—</p>
+    </div>
+    <div class="stats" id="iStats"></div>
+
+    <p class="muted-note">Employer contribution scenarios — what the employee pays and whether the offer passes</p>
+    <div class="tablewrap">
+      <table class="tbl stack-tbl">
+        <thead><tr><th>Employer contribution</th><th>Employee share /mo</th><th>Share of income</th><th>Limit /mo</th><th>Affordable</th><th>PTC if declined</th></tr></thead>
+        <tbody id="iScenBody"></tbody>
+      </table>
+    </div>
+
+    <div class="detail-grid" style="margin-top:14px">
+      <div class="dbox" id="iSafeBox"></div>
+      <div class="dbox" id="iPtcBox"></div>
+      <div class="dbox" id="iEsrpBox"></div>
+      <div class="dbox" id="iCostBox"></div>
+    </div>
+
+    <ul class="flaglist" id="iChecks" style="margin-top:14px"></ul>
+    <div class="linkrow">
+      <a href="#dcfsa" id="nextDcfsa">Next: the DCFSA optimizer →</a>
+      <a href="/aca-magi-cliff/">ACA MAGI cliff calculator →</a>
+      <a href="/payroll-change-workbench/">Payroll change workbench →</a>
+    </div>
+  </section>
+  </div>
+
+  <!-- ══════════════════ DCFSA PANEL ══════════════════ -->
+  <div class="panel" id="panelDcfsa" role="tabpanel" aria-labelledby="tabDcfsa" hidden>
+
+  <section id="dcfsa" class="card" aria-labelledby="dcfsaTitle">
+    <div class="card-head">
+      <h2 id="dcfsaTitle">2 · Dependent care FSA: limit &amp; election optimizer</h2>
+      <div class="btns">
+        <button id="dSample" class="btn small" type="button">Try sample</button>
+        <button id="dReset" class="btn small ghost" type="button">Reset</button>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label for="dYear">Tax year</label>
+        <select id="dYear">
+          <option value="2026" selected>2026 — DCFSA $7,500</option>
+          <option value="2027">2027 — DCFSA $7,500</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dFiling">Filing status</label>
+        <select id="dFiling">
+          <option value="mfj" selected>Married filing jointly</option>
+          <option value="single">Single</option>
+          <option value="hoh">Head of household</option>
+          <option value="mfs">Married filing separately</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dPersons">Qualifying persons</label>
+        <select id="dPersons">
+          <option value="1">1 qualifying person ($3,000 credit cap)</option>
+          <option value="2" selected>2 or more ($6,000 credit cap)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="dYourWages">Your W-2 wages <span class="dim">(annual)</span></label>
+        <div class="money"><span>$</span><input id="dYourWages" type="number" inputmode="numeric" min="0" step="1000" value="110000"></div>
+      </div>
+      <div class="field">
+        <label for="dSpouseWages">Spouse's W-2 wages <span class="dim">(MFJ only)</span></label>
+        <div class="money"><span>$</span><input id="dSpouseWages" type="number" inputmode="numeric" min="0" step="1000" value="70000"></div>
+      </div>
+      <div class="field">
+        <label for="dOther">Other household income <span class="dim">(optional)</span></label>
+        <div class="money"><span>$</span><input id="dOther" type="number" inputmode="numeric" min="0" step="100" value="0"></div>
+      </div>
+      <div class="field">
+        <label for="dExpenses">Qualifying dependent care expenses <span class="dim">(annual)</span></label>
+        <div class="money"><span>$</span><input id="dExpenses" type="number" inputmode="numeric" min="0" step="500" value="14400"></div>
+      </div>
+      <div class="field">
+        <label for="dPlanCap">Your employer plan's DCFSA cap <span class="dim">(year)</span></label>
+        <div class="money"><span>$</span><input id="dPlanCap" type="number" inputmode="numeric" min="0" step="500" value="7500"></div>
+      </div>
+      <div class="field">
+        <label for="dElect">Your DCFSA election <span class="dim">(year)</span></label>
+        <div class="money"><span>$</span><input id="dElect" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
+      </div>
+      <div class="field">
+        <label for="dSpouseElect">Spouse's DCFSA election <span class="dim">(MFJ only)</span></label>
+        <div class="money"><span>$</span><input id="dSpouseElect" type="number" inputmode="numeric" min="0" step="500" value="0"></div>
+      </div>
+      <div class="field">
+        <label for="dState">State income tax rate <span class="dim">(%)</span></label>
+        <input id="dState" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="5">
+      </div>
+      <div class="field">
+        <label for="dPeriods">Pay periods per year</label>
+        <select id="dPeriods">
+          <option value="52">Weekly — 52</option>
+          <option value="26" selected>Biweekly — 26</option>
+          <option value="24">Semi-monthly — 24</option>
+          <option value="12">Monthly — 12</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Reference for this year</label>
+        <p class="readout" id="dYearNote">—</p>
+      </div>
+    </div>
+    <p class="hint">The optimizer varies <strong>your election</strong> in $50 steps up to the limits and keeps the spouse's election as entered. The child care credit and the federal bracket are both recomputed at every step, because the exclusion lowers AGI.</p>
+  </section>
+
+  <section id="dcfsa-results" class="card" aria-labelledby="dcfsaResTitle">
+    <h2 id="dcfsaResTitle" class="hidden">DCFSA result</h2>
+    <div class="verdict ok" id="dVerdict">
+      <span class="vtag" id="dVerdictTag">Recommended election</span>
+      <p class="verdict-big" id="dVerdictBig">—</p>
+      <p class="verdict-sub" id="dVerdictSub">—</p>
+    </div>
+    <div class="stats" id="dStats"></div>
+
+    <h3>No DCFSA vs your election vs the recommendation</h3>
+    <div class="tablewrap">
+      <table class="tbl stack-tbl">
+        <thead><tr><th>Scenario</th><th>Election</th><th>Excluded</th><th>Federal tax</th><th>Care credit</th><th>FICA + state</th><th>Net tax cost</th><th>Saving</th></tr></thead>
+        <tbody id="dCompareBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt">The four ceilings: why the $7,500 limit is rarely the limit</h3>
+    <div class="tablewrap">
+      <table class="tbl stack-tbl">
+        <thead><tr><th>Step</th><th>Amount</th><th>Why</th></tr></thead>
+        <tbody id="dLimitBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt">Election scenarios</h3>
+    <div class="tablewrap">
+      <table class="tbl stack-tbl">
+        <thead><tr><th>Election</th><th>Excluded</th><th>Care credit</th><th>Net tax cost</th><th>Saving vs $0</th><th>Net per excluded $</th></tr></thead>
+        <tbody id="dTableBody"></tbody>
+      </table>
+    </div>
+
+    <ul class="flaglist" id="dChecks" style="margin-top:14px"></ul>
+    <div class="linkrow">
+      <a href="#ichra" id="nextIchra">Back to the ICHRA planner →</a>
+      <a href="/w2-vs-1099-cost/">W-2 vs 1099 true cost →</a>
+      <a href="/payroll-change-workbench/">Payroll change workbench →</a>
+    </div>
+  </section>
+  </div>
+
+<div class="ad-slot" data-ad-slot="result" hidden aria-label="Advertisement"></div>
+
+  <div id="shareAnchor"></div>
+  <p class="shareline" id="shareSummary" aria-live="polite">—</p>
+
+  <!-- ══════════════════ LIMITS ══════════════════ -->
+  <section id="limits" class="card">
+    <h2>2026 and 2027 benefit limits at a glance</h2>
+    <div class="tablewrap">
+      <table class="tbl ref lead">
+        <thead><tr><th>Item</th><th>2026</th><th>2027</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>DCFSA household limit</td><td class="num">$7,500</td><td class="num">$7,500</td><td class="wrapcell">IRC §129(a)(2) after P.L. 119-21 §70404 — not indexed</td></tr>
+          <tr><td>DCFSA — married filing separately</td><td class="num">$3,750</td><td class="num">$3,750</td><td class="wrapcell">Same statute</td></tr>
+          <tr><td>Child care credit rate (max)</td><td class="num">50% → 35% → 20%</td><td class="num">50% → 35% → 20%</td><td class="wrapcell">IRC §21(a)(2) as amended by P.L. 119-21 §70405</td></tr>
+          <tr><td>Child care credit expense cap (1 / 2+)</td><td class="num">$3,000 / $6,000</td><td class="num">$3,000 / $6,000</td><td class="wrapcell">Unchanged since 2001</td></tr>
+          <tr><td>Maximum child care credit (1 / 2+)</td><td class="num">$1,500 / $3,000</td><td class="num">$1,500 / $3,000</td><td class="wrapcell">50% × cap</td></tr>
+          <tr><td>ICHRA affordability percentage</td><td class="num">9.96%</td><td class="num">10.22%</td><td class="wrapcell">Rev. Proc. 2025-25 / Rev. Proc. 2026-26</td></tr>
+          <tr><td>FPL safe harbor — 48 states &amp; DC, per month</td><td class="num">$129.89</td><td class="num">$135.93</td><td class="wrapcell">% × single FPL ÷ 12</td></tr>
+          <tr><td>FPL safe harbor — Alaska / Hawaii, per month</td><td class="num">$162.26 / $149.31</td><td class="num">$169.91 / $156.37</td><td class="wrapcell">Same method</td></tr>
+          <tr><td>Single-person poverty guideline used</td><td class="num">$15,650</td><td class="num">$15,960</td><td class="wrapcell">2025 / 2026 HHS guidelines</td></tr>
+          <tr><td>§4980H(a) — not offered to 95%</td><td class="num">$3,340</td><td class="num">$3,780</td><td class="wrapcell">Rev. Proc. 2025-26 / Rev. Proc. 2026-22</td></tr>
+          <tr><td>§4980H(b) — offer unaffordable or no minimum value</td><td class="num">$5,010</td><td class="num">$5,670</td><td class="wrapcell">Same</td></tr>
+          <tr><td>Social Security wage base</td><td class="num">$184,500</td><td class="num">$192,300</td><td class="wrapcell">SSA</td></tr>
+          <tr><td>Highly compensated employee threshold</td><td class="num">$160,000</td><td class="num">$170,000</td><td class="wrapcell">Notice 2025-67 / Notice 2026-66</td></tr>
+          <tr><td>Health FSA limit / carryover <span class="dim">(context — not the DCFSA)</span></td><td class="num">$3,400 / $680</td><td class="num">$3,500 / $700</td><td class="wrapcell">Rev. Proc. 2025-32 / Rev. Proc. 2026-35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted-note">For 2025: DCFSA $5,000 ($2,500 MFS), credit rate 35% down to 20%, ICHRA affordability 9.02%. The 2026 changes came from the One Big Beautiful Bill Act, signed July 4, 2025.</p>
+  </section>
+
+  <!-- ══════════════════ GUIDE ══════════════════ -->
+  <section id="guide" class="card">
+    <h2>How ICHRA affordability and DCFSA elections actually work</h2>
+
+    <h3>1. The ICHRA affordability test, step by step</h3>
+    <p>An Individual Coverage Health Reimbursement Arrangement (ICHRA) lets an employer reimburse employees for individual-market health insurance instead of offering a group plan. Because the employee buys the plan, federal law asks a narrower question than "is the insurance good?": it asks whether the offer is <strong>affordable</strong>. The test under 26 CFR §1.36B-2(c)(5) is mechanical:</p>
+    <ol class="steps">
+      <li><strong>Take the lowest-cost Silver plan</strong> for self-only coverage in the employee's rating area. Non-tobacco rate. Not the plan the employee picks, not the second-lowest "benchmark" plan used for the premium tax credit, and never a family premium.</li>
+      <li><strong>Subtract the employer's monthly ICHRA amount.</strong> What is left is the employee's required contribution.</li>
+      <li><strong>Compare it with 1/12 of household income × the affordability percentage</strong>: 9.96% for a plan year that begins in 2026 (Rev. Proc. 2025-25) and 10.22% for one that begins in 2027 (Rev. Proc. 2026-26).</li>
+      <li>If the required contribution is less than or equal to that line, the ICHRA is affordable for the month. If it is more, the ICHRA is unaffordable.</li>
+    </ol>
+    <p><strong>Worked example (2027).</strong> A single employee with $50,000 of household income in Missouri faces a lowest-cost Silver premium of $615 a month, and the employer puts $100 a month into the ICHRA. The limit is $50,000 × 10.22% ÷ 12 = $425.83. The employee's required contribution is $615 − $100 = $515.00, which is $89.17 a month over the line, so the offer is unaffordable. To pass the test the employer needs $615 − $425.83 = $189.17 a month. Raise the same facts to 2026 and the limit is $50,000 × 9.96% ÷ 12 = $415.00, so the minimum contribution is $200.00. The 0.26-point move between the two years is worth roughly $11 a month on a $50,000 salary: small, but it is the difference between a pass and a §4980H exposure on every employee near the edge.</p>
+    <p>The percentage is tied to the <strong>plan-year start</strong>, not the calendar year. A non-calendar plan year that began April 1, 2026 uses 9.96% through March 31, 2027, and picks up 10.22% only when it renews. The jump from 9.02% (2025) to 9.96% (2026) was itself unusual: starting with 2026 HHS measures premium growth using individual-market premiums as well as employer coverage, and the IRS adopted that measure.</p>
+
+    <h3>2. What happens when the offer is unaffordable: the PTC opt-out</h3>
+    <p>An employee who is offered an ICHRA loses eligibility for the Marketplace premium tax credit, unless the ICHRA is <strong>unaffordable</strong> and the employee opts out and waives future reimbursements. (An affordable ICHRA is treated as providing minimum value, so the offer blocks the credit for the employee and their household even if they never enroll.) When the opt-out is allowed, the credit is computed the usual way: the benchmark (second-lowest-cost Silver) premium for the household, minus the household's required contribution, which is household income times the applicable percentage from the IRS table.</p>
+    <p>For 2027 the applicable percentage runs from 2.15% below 133% of the federal poverty line to 10.22% at 300–400% FPL. In the example above the employee sits at 313% FPL (inside the flat 10.22% band), so the required contribution is $50,000 × 10.22% = $5,110 a year against a $7,380 benchmark premium, an estimated <strong>$2,270</strong> credit. Under 2026 numbers the same facts give $7,380 − $4,980 = $2,400. Two limits matter: the enhanced subsidy range above 400% FPL expired after 2025, so the <strong>400% cliff is back</strong> for 2026 and 2027 (for a single person, $62,600 in 2026 and $63,840 in 2027). Below 100% FPL the credit normally requires at least 100% FPL: a Medicaid-expansion state routes adults to Medicaid, although a lawfully present immigrant who is not eligible for Medicaid can still qualify.</p>
+
+    <h3>3. The three affordability safe harbors</h3>
+    <p>Employers rarely know an employee's household income. The regulations therefore let an applicable large employer rely on one of three safe harbors, each of which treats the offer as affordable for §4980H purposes even if the employee actually receives a credit:</p>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Safe harbor</th><th>Monthly limit on the employee's share</th><th>2026 (48 / AK / HI)</th><th>2027 (48 / AK / HI)</th></tr></thead>
+        <tbody>
+          <tr><td>Federal poverty line (FPL)</td><td>Percentage × single-person FPL ÷ 12</td><td class="num">$129.89 / $162.26 / $149.31</td><td class="num">$135.93 / $169.91 / $156.37</td></tr>
+          <tr><td>Rate of pay</td><td>Hourly: rate × 130 × percentage. Salaried: monthly salary × percentage</td><td class="num">e.g. $20/h → $258.96</td><td class="num">e.g. $20/h → $265.72</td></tr>
+          <tr><td>Form W-2</td><td>Box 1 wages × percentage ÷ 12</td><td class="num">$50,000 → $415.00</td><td class="num">$50,000 → $425.83</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The FPL safe harbor is the simplest and usually the tightest: one number for every employee in a state, known before open enrollment. Notice this is not the same as the "real" affordability test (the test compares the employee's share with actual household income), but an employer that satisfies any one safe harbor is protected from a §4980H payment for that employee, and an ICHRA that is affordable under the actual test or the safe harbor is treated as minimum value. Safe harbors use the poverty guideline in effect within six months before the plan year starts: the 2025 guideline ($15,650) sets the 2026 figures and the 2026 guideline ($15,960) sets the 2027 figures.</p>
+
+    <h3>4. Employer exposure under §4980H</h3>
+    <p>An applicable large employer (50 or more full-time equivalent employees in the prior year) that offers an ICHRA is in the same position as one offering a group plan. If it offers coverage to at least 95% of full-time employees but the offer is unaffordable (or lacks minimum value) and a full-time employee is certified for a premium tax credit, §4980H(b) applies: <strong>$5,010</strong> per employee for 2026 and <strong>$5,670</strong> for 2027, charged monthly at 1/12 of the annual amount. If it fails the 95% offer test, §4980H(a) applies to the whole full-time payroll above 30: ($3,340 in 2026, $3,780 in 2027) × (full-time employees − 30). The (b) amount is capped at what the (a) amount would be. With 100 full-time employees and 5 who claim the credit, 2027 exposure is the lesser of 5 × $5,670 = $28,350 and 70 × $3,780 = $264,600.</p>
+
+    <h3>5. Designing the offer: classes, notices and the 3:1 age rule</h3>
+    <p>An employer can offer an ICHRA on different terms to different <strong>classes</strong>: full-time vs part-time, salaried vs hourly, seasonal, collectively bargained, waiting-period employees, non-resident aliens without US income, temporary placement, employees in the same geographic rating area, and combinations of those. Within a class the offer must be on the same terms to everyone. Contribution amounts may vary only by age (the oldest employee's amount cannot exceed three times the youngest's, and it cannot decrease as age rises) and by the number of dependents. When an employer mixes a traditional group plan for one class with an ICHRA for another, the ICHRA class must meet a minimum size: 10 employees for an employer under 100 employees, 10% of total employees for 100–200, and 20 employees above 200. An employer that offers an ICHRA to everyone avoids that minimum. Employees must receive a written notice at least 90 days before the plan year begins (by October 3 for a January 1 plan year), and new hires at eligibility. An ICHRA can also reimburse Medicare premiums for Medicare-eligible participants who enroll in Medicare Part A and B or Part C.</p>
+    <p>The payroll treatment is the quiet advantage. The contribution is not wages: the employee excludes reimbursements for premiums and §213(d) medical costs, and the employer deducts the contribution without paying the 7.65% employer FICA it would owe on the same dollars paid as salary. A $300-a-month contribution costs $3,600 a year and avoids $275.40 of employer FICA; matching it with salary would cost the employer the same $3,600 only if the raise were cut to $3,344.17. Employers do need to substantiate that the reimbursed expense was incurred and is for an eligible person, and ACA information reporting still applies.</p>
+
+    <h3>6. The DCFSA in 2026–2027: $7,500, not indexed</h3>
+    <p>The One Big Beautiful Bill Act (P.L. 119-21 §70404) rewrote 26 U.S.C. §129(a)(2) for tax years beginning after December 31, 2025: the dependent care assistance exclusion rose from $5,000 to <strong>$7,500</strong> per household, and from $2,500 to <strong>$3,750</strong> for married filing separately. It was the first permanent change since 1986, and the statute contains no inflation clause, so 2027 is also $7,500. Two practical consequences follow. First, the cap belongs to the law, not to your employer: a plan document that still says $5,000 must be amended before anyone can elect $7,500. Second, because the limit is per household, two working spouses with separate DCFSA plans still share one $7,500 between them. A child must be under 13 (or a spouse or dependent of any age unable to care for themselves), the care must let you and your spouse work, and the plan pays only after care has been provided. Unused money is forfeited unless the plan adopted a grace period of up to 2½ months (for a calendar-year plan, expenses through March 15 of the next year). Unlike the health FSA, a DCFSA has no carryover.</p>
+
+    <h3>7. DCFSA or the child and dependent care credit?</h3>
+    <p>The same law enhanced the child and dependent care credit (§21) for 2026. The credit rate starts at <strong>50%</strong> of qualifying expenses for AGI up to $15,000, falls by 1 point for each $2,000 (or fraction) above $15,000 until it reaches 35%, then falls again by 1 point for each $2,000 above $75,000 ($4,000 above $150,000 for joint filers) down to a floor of 20%. The expense cap is still $3,000 for one qualifying person and $6,000 for two or more, so the largest credit is $1,500 or $3,000 (and it is nonrefundable).</p>
+    <p>The interaction is what most articles skip. If you exclude dependent care benefits through an employer plan, <strong>the $3,000/$6,000 cap is reduced dollar for dollar by the amount you excluded</strong> (Form 2441 lines 27–31). So each dollar of DCFSA election is a choice between two rates: the DCFSA rate (federal marginal rate + 7.65% Social Security and Medicare, or only 1.45% Medicare above the wage base + state tax) and the credit rate that dollar would have earned. Once the election reaches the credit cap ($3,000 or $6,000) the credit is zero and any further election up to $7,500 is pure DCFSA saving.</p>
+    <ul class="limits">
+      <li><strong>$180,000 joint, two children, $14,400 of care, 5% state tax.</strong> Without a DCFSA, the credit is 27% × $6,000 = $1,620. Elect $7,500: federal income tax falls by $1,650, FICA by $573.75 and state tax by $375 ($2,598.75), while the credit drops to zero. Net saving: <strong>$978.75</strong> a year, or $288.46 a biweekly paycheck. A $5,000 election would save only $392.50.</li>
+      <li><strong>Single, $70,000, one child, $6,000 of care.</strong> The credit is 35% × $3,000 = $1,050. Electing the full $6,000 saves $1,070 federal (the exclusion crosses from the 22% bracket into 12%) plus $459 FICA = $1,529, minus the $1,050 credit = <strong>$479</strong>. Electing only $3,000 would lose money, because each of those dollars displaces a 35% credit at a 29.65% saving, which is why the optimizer looks at the whole range, not just the cap.</li>
+      <li><strong>Single, $30,000, one child, $6,000 of care.</strong> The credit is 42% × $3,000 = $1,260. A DCFSA saves only the 12% bracket plus 7.65% FICA and wipes out the credit: electing $3,000 would raise the tax bill by about $701. Here the right answer is <strong>no DCFSA</strong>.</li>
+    </ul>
+    <p>Two side effects are worth remembering. The DCFSA lowers AGI, which can nudge the credit rate up by a point or two when the household sits near a threshold; and the credit is nonrefundable, so a very low-income household may not be able to use the full 50% credit against a small tax liability. The optimizer on this page recomputes the bracket and the credit at every $50 step, so both effects are already in the numbers.</p>
+
+    <h3>8. Where people get the arithmetic wrong</h3>
+    <ul class="limits">
+      <li>Using the <strong>second-lowest</strong> Silver premium for the affordability test: the test uses the lowest-cost Silver plan, and the benchmark is only for the premium tax credit.</li>
+      <li>Applying the 2027 percentage to a plan year that began in 2026 (or vice versa): the percentage is set at the plan-year start.</li>
+      <li>Assuming an affordable offer can be declined for a credit. It cannot.</li>
+      <li>Treating $7,500 as a per-spouse limit: the two elections share one $7,500 ceiling, and the exclusion is limited to the lower earner's wages.</li>
+      <li>Claiming the care credit on expenses paid through the DCFSA, or forgetting that each excluded dollar cuts the $3,000/$6,000 credit cap.</li>
+      <li>Thinking an ICHRA always needs 20 employees: the minimum class size applies only when the employer also offers a traditional group plan to another class.</li>
+      <li>Comparing an ICHRA contribution with gross salary: the contribution avoids the 7.65% employer FICA, so $1 of ICHRA buys the same as about $1.077 of wages before income tax.</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════ FAQ ══════════════════ -->
+  <section id="faq" class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is an ICHRA and how is affordability tested?</summary><p>An Individual Coverage Health Reimbursement Arrangement is an employer-funded account that reimburses employees for individual-market health insurance and Medicare premiums instead of a group plan. For 2026 the offer is affordable when the employee's monthly required contribution — the lowest-cost Silver plan for self-only coverage in their rating area minus the employer's monthly ICHRA amount, is no more than 9.96% of 1/12 of household income (10.22% for 2027). The test always uses self-only coverage, the non-tobacco premium, and the lowest-cost (not second-lowest) Silver plan.</p></details>
+    <details><summary>What are the ACA affordability percentages for 2026 and 2027?</summary><p>9.96% of household income for plan years beginning in 2026 (Rev. Proc. 2025-25) and 10.22% for plan years beginning in 2027 (Rev. Proc. 2026-26). The percentage is fixed on the first day of the plan year: a plan year that begins July 1, 2026 keeps 9.96% until it renews in July 2027.</p></details>
+    <details><summary>When can an employee decline an ICHRA and claim the premium tax credit?</summary><p>Only when the ICHRA is not affordable for that month and the employee opts out of and waives future reimbursements. If the offer is affordable, the employee and their household cannot receive the premium tax credit, even if they decline the ICHRA. For the credit they also need household income at least 100% and not more than 400% of the federal poverty line (the enhanced range above 400% expired after 2025; lawfully present immigrants who are not eligible for Medicaid can qualify below 100%), and they must enroll in a Marketplace plan.</p></details>
+    <details><summary>How much must an employer contribute to make an ICHRA affordable?</summary><p>Enough that the employee's share of the self-only lowest-cost Silver plan is at most the affordability percentage of 1/12 of household income. Minimum monthly contribution = lowest-cost Silver premium − (household income × 9.96% ÷ 12) for 2026, or × 10.22% ÷ 12 for 2027. Example: a $615 premium and $50,000 of income in 2027 gives a $425.83 limit, so the employer needs at least $189.17 a month. An employer can also rely on a safe harbor: $129.89 a month (2026) or $135.93 (2027) of employee cost at the FPL safe harbor.</p></details>
+    <details><summary>What are the three ICHRA affordability safe harbors?</summary><p>FPL: the employee's share is no more than the affordability percentage of the federal poverty line for one person, divided by 12: $129.89 a month for 2026 and $135.93 for 2027 in the 48 states and DC ($162.26 and $169.91 Alaska; $149.31 and $156.37 Hawaii). Rate of pay: hourly rate × 130 hours × the percentage, or monthly salary × the percentage. W-2: Box 1 wages × the percentage ÷ 12. An employer may use any one of them for an employee; using one consistently is enough to avoid a §4980H payment even if the employee gets a premium tax credit.</p></details>
+    <details><summary>Does an unaffordable ICHRA trigger a §4980H penalty?</summary><p>Only for an applicable large employer with 50 or more full-time equivalent employees, and only if a full-time employee is certified for a premium tax credit. Section 4980H(b) is $5,010 per employee for 2026 and $5,670 for 2027, capped at what §4980H(a) would be: ($3,340 or $3,780) × (full-time employees − 30).</p></details>
+    <details><summary>Can an employer vary the ICHRA contribution between employees?</summary><p>Only within a permitted class and on the same terms for everyone in it. The 11 classes include full-time, part-time, seasonal, salaried vs hourly, waiting-period, collective bargaining, location and a combination of them. Inside a class the contribution may vary with age (up to a 3:1 ratio between youngest and oldest, never decreasing with age) and with the number of dependents. When an employer also offers a traditional group plan to another class, the ICHRA class must meet a minimum size: 10 employees under 100 employees, 10% for 100–200, and 20 employees above 200.</p></details>
+    <details><summary>What is the DCFSA limit for 2026 and 2027?</summary><p>$7,500 per household for 2026 and 2027 ($3,750 married filing separately). The One Big Beautiful Bill Act (P.L. 119-21 §70404) raised the IRC §129 exclusion from $5,000 ($2,500 MFS) beginning in 2026 (the first permanent increase since 1986) and did not index it, so it holds at $7,500 until Congress changes it. Your employer's plan must be amended to offer $7,500; a plan that still says $5,000 caps your election at $5,000.</p></details>
+    <details><summary>DCFSA or the child and dependent care credit — which is better?</summary><p>Compare rates. A DCFSA saves your marginal federal rate plus 7.65% FICA (only 1.45% above the Social Security wage base) plus state tax; the credit is 50% of up to $3,000/$6,000 for 2026 and later, falling to 35% and then 20% as AGI rises. Every dollar excluded reduces the $3,000/$6,000 credit limit dollar for dollar (Form 2441 lines 27–31), so the first dollars compete at the credit rate and anything beyond the credit limit, or beyond $6,000, is pure DCFSA saving. For a household at a 22% bracket plus FICA, the DCFSA beats the credit; at low income with a 42%–50% credit rate, the credit can win and the DCFSA costs money.</p></details>
+    <details><summary>Can both spouses have a DCFSA?</summary><p>Yes, but the $7,500 limit is per household, not per employee: the two elections together cannot exceed it (unless married filing separately, where the cap is $3,750). The exclusion is also limited to the lower of the two earned incomes, and all employer dependent care benefits count toward the same ceiling.</p></details>
+    <details><summary>What happens to unused DCFSA money?</summary><p>It is forfeited. A dependent care FSA cannot carry over, though the plan may adopt a grace period of up to 2½ months after the plan year (for a calendar-year plan, expenses through March 15 of the next year). Care must be provided (and the expense incurred) before reimbursement, so prepaying next January's tuition in December does not use up a December balance.</p></details>
+    <details><summary>What expenses qualify for a DCFSA?</summary><p>Care that lets you and your spouse work: daycare, preschool, before- and after-school care, a nanny, and summer day camp for a qualifying child under 13, or for a spouse or dependent of any age who is unable to care for themselves. Overnight camp, kindergarten and older tuition, and medical costs do not qualify. The care provider's name, address and tax ID are needed on the return.</p></details>
+    <details><summary>Is the ICHRA contribution taxed?</summary><p>No. An ICHRA is not wages. Reimbursements for individual health insurance premiums and §213(d) medical expenses are excluded from the employee's income, and the employer deducts the contribution without paying the 7.65% employer Social Security and Medicare tax it would pay on the same dollars as salary.</p></details>
+    <details><summary>What does this calculator not do?</summary><p>It estimates only. For ICHRA it models the federal affordability test, one safe harbor set, the premium tax credit at the applicable percentage table, and the §4980H(b) exposure; it does not decide classes, ACA reporting or state rules. For DCFSA it models the federal exclusion, FICA, federal and flat state tax and the child care credit; it does not model dependent-care FSAs that the employer discriminates against (the 55% average benefits test), itemized deductions, other credits, the disabled or student spouse deemed income, or state credits. It is not tax or legal advice.</p></details>
+  </section>
+
+  <section id="sources" class="card sources">
+    <h2>Sources</h2>
+    <ul>
+      <li>26 U.S.C. § 36B and 26 CFR § 1.36B-2(c)(5) — affordability of an individual coverage HRA; required HRA contribution; opt-out and premium tax credit.</li>
+      <li>IRS Rev. Proc. 2025-25 (§ 3.01–3.02) — 2026 applicable percentage table and 9.96% required contribution percentage. The 2026 FPL safe harbor is $129.895, published both as $129.89 (rounded down, the cautious figure used here) and $129.90.</li>
+      <li>IRS Rev. Proc. 2026-26 (§ 3.01–3.02) — 2027 applicable percentage table and 10.22% required contribution percentage.</li>
+      <li>IRS Rev. Proc. 2025-26 and Rev. Proc. 2026-22 — 2026 ($3,340 / $5,010) and 2027 ($3,780 / $5,670) § 4980H amounts.</li>
+      <li>HHS poverty guidelines, 90 FR 5917 (Jan. 17, 2025) and 2026 update (Jan. 15, 2026) — FPL used for 2026 and 2027 coverage.</li>
+      <li>26 U.S.C. § 129(a)(2) as amended by P.L. 119-21 § 70404 — DCFSA $7,500 ($3,750 MFS) from 2026, not indexed.</li>
+      <li>26 U.S.C. § 21(a)(2) as amended by P.L. 119-21 § 70405 — child and dependent care credit 50% / 35% / 20% schedule from 2026.</li>
+      <li>IRS Publication 503 (2026) and Instructions for Form 2441 (2026) — excluded benefits reduce the $3,000/$6,000 credit limit; earned income limits; grace period.</li>
+      <li>IRS Rev. Proc. 2025-32 and Rev. Proc. 2026-35 — 2026 and 2027 tax brackets, standard deduction, health FSA limits.</li>
+      <li>Social Security Administration — wage base $184,500 (2026) and $192,300 (2027); IRS Notice 2025-67 / Notice 2026-66 — HCE thresholds $160,000 and $170,000.</li>
+      <li>IRS, ICHRA regulations (84 FR 28888) and HealthCare.gov CHOICE Arrangement guidance — classes, 90-day notice, 3:1 age variation, minimum class size.</li>
+    </ul>
+    <p class="disclaimer">Not tax, legal or benefits advice. Figures are 2026 and 2027 federal values as published by the IRS and HHS; state rules, compensation, retirement and other deductions are not modelled. Confirm current guidance and your plan document before acting.</p>
+  </section>
+
+  <section class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More free US payroll &amp; tax calculators</h2>
+    <div class="moregrid">
+      <a href="https://loodatools.com/payroll-change-workbench/">Payroll Change &amp; Retro-Pay Workbench</a>
+      <a href="https://loodatools.com/w2-vs-1099-cost/">W-2 vs 1099 True Cost of a Hire</a>
+      <a href="https://loodatools.com/rsu-withholding-gap/">RSU·NSO·ESPP Withholding Gap</a>
+      <a href="https://loodatools.com/schedule-1a-w4/">Schedule 1-A + W-4 Step 4(b)</a>
+      <a href="https://loodatools.com/aca-magi-cliff/">ACA MAGI Cliff Calculator</a>
+      <a href="https://loodatools.com/dol-worker-classification/">DOL Worker Classification Checker</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>Method, basis date and change log</span><span class="b-sub">Tax years 2026–2027 · basis 2026-12-18</span></summary>
+  <div class="basis-b">
+    <p><span class="b-k">What it uses</span>ICHRA affordability at 9.96% of household income for plan years beginning in 2026 (Rev. Proc. 2025-25) and 10.22% for 2027 (Rev. Proc. 2026-26), against the lowest-cost Silver self-only premium; the FPL, rate-of-pay and W-2 safe harbors; the applicable percentage table for the premium tax credit with the 400% FPL cliff; § 4980H amounts $3,340/$5,010 (2026) and $3,780/$5,670 (2027). DCFSA household limit $7,500 ($3,750 MFS) under IRC § 129 as amended by P.L. 119-21 § 70404, the employer plan cap, earned income limit and qualifying expenses, 2026/2027 brackets and standard deduction, the 6.2% Social Security wage base ($184,500 / $192,300) and 1.45% + 0.9% Medicare, and the amended § 21 care credit rate.</p>
+    <span class="b-f">ICHRA required contribution = lowest-cost Silver (self-only) − monthly ICHRA amount
+Affordable if required contribution ≤ household income × affordability % ÷ 12
+Minimum employer contribution = LCSP − (income × % ÷ 12)
+PTC (opt-out) = benchmark Silver × 12 − income × applicable % (0 above 400% FPL)
+§ 4980H(b) exposure = min(employees with PTC × (b), (FT − 30) × (a))
+DCFSA exclusion = min(election, statutory cap, plan cap, expenses, lower earned income)
+Care credit = rate(AGI) × min(expenses, (3,000 or 6,000) − exclusion, earned income)
+Net saving = (federal tax − credit + FICA + state tax) at $0 − at the election</span>
+    <p><span class="b-k">Worked example</span>ICHRA 2027 — $50,000 income, $615 lowest-cost Silver, $100 contribution: limit $425.83, employee share $515.00, short by $89.17, minimum contribution $189.17, PTC if declined about $2,270. DCFSA 2026 — MFJ, $180,000 wages, two children, $14,400 care, 5% state: elect $7,500 → $1,650 federal + $573.75 FICA + $375 state saved, $1,620 credit given up, net $978.75.</p>
+    <p><span class="b-k">Official sources</span><a href="https://www.irs.gov/pub/irs-drop/rp-25-25.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-25</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-26</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-26.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-26</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-26-22.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-22</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-35</a> · <a href="https://www.irs.gov/publications/p503" target="_blank" rel="noopener nofollow">IRS Pub 503</a> · <a href="https://www.irs.gov/instructions/i2441" target="_blank" rel="noopener nofollow">Form 2441 instructions</a> · <a href="https://www.ecfr.gov/current/title-26/section-1.36B-2" target="_blank" rel="noopener nofollow">26 CFR 1.36B-2</a></p>
+    <ul class="b-hist">
+      <li><strong>v1 · 2026-12-18</strong> — First release: ICHRA affordability planner (2026 9.96% / 2027 10.22%, minimum contribution, FPL / rate-of-pay / W-2 safe harbors, PTC opt-out at the applicable percentage table, § 4980H exposure, contribution scenarios) and DCFSA optimizer (limit stack, child care credit trade-off under the amended § 21 rate schedule, $50-step election search). 153 engine assertions and a 16,480-comparison independent Python cross-check pass.</li>
+    </ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+<!-- eat:start -->
+<aside class="eat" aria-label="About this tool">
+  <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about/">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-18">2026-12-18</time></span><span><b>Sources</b> Rev. Proc. 2025-25 · 2026-26 · IRC §129 · Pub 503</span></p>
+  <p class="eat-note">Built from published IRS and HHS guidance — not tax, legal or benefits advice, and not a substitute for your plan document or adviser. All calculations run in your browser; nothing is uploaded.</p>
+</aside>
+<style>.eat{max-width:1080px;margin:16px auto 6px;padding:13px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;background:rgba(127,127,127,.07);border:1px solid rgba(127,127,127,.32);border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:center;line-height:1.55}.eat-row{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:center;margin:0;font-size:12.3px}.eat-row b{font-weight:700;opacity:.68;margin-right:4px}.eat-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(127,127,127,.2);color:inherit;opacity:.9}.eat-row time{font-variant-numeric:tabular-nums}.eat-row a{color:inherit;text-decoration:underline;text-underline-offset:2px}.eat-note{margin:0;font-size:11.6px;line-height:1.55;opacity:.72;max-width:860px}@media (max-width:560px){.eat{padding:12px 14px}.eat-row{gap:2px 12px;font-size:11.8px}.eat-note{font-size:11.2px}}</style>
+<!-- eat:end -->
+
+<!-- ideabox:start -->
+<aside class="idb" aria-label="Request a tool · Report a problem">
+  <button class="idb-row" id="idb-row" type="button" aria-expanded="false" aria-controls="idb-p">
+    <span class="idb-q"><span class="idb-em" aria-hidden="true">💡</span><span class="idb-t">Missing a calculator, or a problem?</span></span>
+    <span class="idb-r"><span class="idb-rl">One-line note</span><span class="idb-ar" aria-hidden="true">→</span></span>
+  </button>
+  <div class="idb-p" id="idb-p" hidden>
+    <form class="idb-f" id="idb-f" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/formResponse" target="idb-sink" accept-charset="UTF-8">
+      <input type="hidden" name="entry.1364720295" id="idb-pg" value="">
+      <label class="idb-sr" for="idb-q">The tool you need or what went wrong</label>
+      <input class="idb-i" id="idb-q" name="entry.913015915" type="text" maxlength="400" required autocomplete="off" enterkeyhint="send" placeholder="e.g. ICHRA affordability for a mid-year hire / DCFSA limit looks wrong">
+      <button class="idb-b" id="idb-btn" type="submit">Send</button>
+    </form>
+    <p class="idb-meta">
+      <span class="idb-ok" id="idb-ok" role="status" aria-live="polite"></span>
+      <span class="idb-d">No sign-in, anonymous</span>
+      <span class="idb-sep" aria-hidden="true">·</span>
+      <a class="idb-lnk" href="https://docs.google.com/forms/d/e/1FAIpQLSceORWfimDyYdZ-wYnvrXuEbCirqGxrvCAp-XbxA3wHITAvHA/viewform" target="_blank" rel="noopener noreferrer">Open the form directly</a>
+    </p>
+  </div>
+  <iframe class="idb-sink" id="idb-sink" name="idb-sink" title="Send a request" aria-hidden="true" tabindex="-1"></iframe>
+</aside>
+<style>
+.idb{display:block;width:100%;max-width:1080px;margin:18px auto 10px;padding:0 18px;border:0;background:transparent;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;color:inherit;text-align:left;position:relative}
+.idb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0;padding:11px 14px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));color:inherit;font:inherit;font-size:12.8px;line-height:1.4;letter-spacing:-.01em;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.idb-row:hover{border-color:var(--line2,rgba(127,127,127,.6))}
+.idb-row:focus-visible{outline:2px solid var(--blue,#5b93f7);outline-offset:2px}
+.idb-q{display:flex;align-items:center;gap:7px;min-width:0;font-size:12.8px;line-height:1.4}
+.idb-q,.idb-t,.idb-r,.idb-rl,.idb-ar,.idb-em{margin:0;padding:0;border:0;background:none}
+.idb-em{flex:0 0 auto;font-size:12.8px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.idb-t{font-size:12.8px;line-height:1.4;font-weight:700}
+.idb-r{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.4;font-weight:700;color:var(--muted,inherit);opacity:.8;white-space:nowrap}
+.idb-ar{display:inline-block;color:var(--mint,currentColor);transition:transform .18s ease}
+.idb-row[aria-expanded="true"] .idb-ar{transform:rotate(90deg)}
+.idb-p{margin-top:8px;padding:12px 13px 10px;box-sizing:border-box;border:1px solid var(--line,rgba(127,127,127,.34));border-radius:12px;background:var(--panel,rgba(127,127,127,.05));animation:idbIn .2s ease-out both}
+@keyframes idbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.idb-f{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap;margin:0}
+.idb-i{flex:1 1 200px;min-width:0;font:inherit;font-size:13px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.42));background:rgba(127,127,127,.1);color:inherit;line-height:1.3}
+.idb-i::placeholder{color:currentColor;opacity:.5}
+.idb-i:focus{outline:2px solid var(--blue,#5b93f7);outline-offset:1px}
+.idb-b{flex:0 0 auto;font:inherit;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:10px;border:1px solid var(--mint,rgba(127,127,127,.42));background:rgba(46,230,168,.12);color:var(--mint,inherit);cursor:pointer;white-space:nowrap;transition:opacity .15s}
+.idb-b:hover{opacity:.88}
+.idb-b:disabled{opacity:.6;cursor:default}
+.idb-meta{display:flex;gap:3px 7px;align-items:center;flex-wrap:wrap;margin:7px 0 0;font-size:11.5px;line-height:1.5;min-height:17px}
+.idb-d{color:var(--muted,inherit);opacity:.8}
+.idb-sep{color:var(--muted,inherit);opacity:.5}
+.idb-ok{color:inherit;opacity:.9}
+.idb-done{color:#15803d;font-weight:700;opacity:1}
+.idb-err{color:#b91c1c;font-weight:700;opacity:1}
+.idb-lnk{color:var(--muted,inherit);opacity:.85;text-decoration:underline;text-underline-offset:2px}
+.idb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.idb-sink{position:absolute;width:0;height:0;border:0;opacity:0;pointer-events:none;left:-9999px;top:0}
+@media (max-width:560px){.idb{padding:0 14px}.idb-row{padding:10px 12px}.idb-r{font-size:11px}.idb-i{padding:9px 10px}.idb-b{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.idb-p{animation:none}.idb-ar{transition:none}}
+@media (prefers-color-scheme:dark){.idb-done{color:#4ade80}.idb-err{color:#fca5a5}}
+</style>
+<script>
+(function(){
+  var row=document.getElementById('idb-row'),panel=document.getElementById('idb-p'),
+      f=document.getElementById('idb-f'),q=document.getElementById('idb-q'),
+      ok=document.getElementById('idb-ok'),btn=document.getElementById('idb-btn'),
+      pg=document.getElementById('idb-pg'),sink=document.getElementById('idb-sink');
+  if(!row||!panel) return;
+  pg.value=location.pathname;
+  row.addEventListener('click',function(){
+    var open=row.getAttribute('aria-expanded')==='true';
+    row.setAttribute('aria-expanded',open?'false':'true');
+    panel.hidden=open;
+    if(!open){q.focus();}
+  });
+  f.addEventListener('submit',function(){
+    btn.disabled=true;ok.textContent='Sending…';ok.className='idb-ok';
+    setTimeout(function(){btn.disabled=false;q.value='';ok.textContent='Thank you — sent.';ok.className='idb-ok idb-done';},600);
+  });
+})();
+</script>
+<!-- ideabox:end -->
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
+
+<footer class="site">
+  <div class="wrap">
+    <p>ICHRA Affordability &amp; DCFSA Calculator · 2026–2027 tax years · No sign-up, no data sent.</p>
+    <p><a href="https://loodatools.com/">All web tools</a> · <a href="https://loodatools.com/about/">About</a> · <a href="https://loodatools.com/contact/">Contact</a> · <a href="https://loodatools.com/privacy/">Privacy</a> · <a href="https://loodatools.com/terms/">Terms</a></p>
+  </div>
+</footer>
+
+<details class="updatelog">
+  <summary>Update log — v1, 2026-12-18</summary>
+  <ul>
+    <li><strong>v1 · 2026-12-18</strong> — First release: ICHRA affordability planner for the 2026 (9.96%) and 2027 (10.22%) plan years with the minimum contribution, FPL / rate-of-pay / W-2 safe harbors, the premium tax credit opt-out at the applicable percentage table with the 400% FPL cliff, § 4980H exposure, and contribution scenarios; DCFSA optimizer with the $7,500 ($3,750 MFS) limit stack, the 2026 child and dependent care credit trade-off, and a $50-step election search. 153 engine assertions, a 16,480-comparison independent Python cross-check and desktop/mobile browser checks pass.</li>
+  </ul>
+</details>
+
+<div id="sbar" class="sbar on" role="status" aria-live="polite" aria-label="Live result summary">
+  <div class="sbar-l1"><span class="sbar-k" id="sbarK">ICHRA — employee share</span><span class="sbar-v" id="sbarV">—</span></div>
+  <div class="sbar-l2"><span class="sbar-t" id="sbarT">—</span><span class="sbar-n">Tap for details</span></div>
+</div>
+
+<script src="engine.js?v=20261218a"></script>
+<script src="app.js?v=20261218a"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"ichra-dcfsa-calc","name":"미국 ICHRA·DCFSA 계산기","name_en":"ICHRA affordability & DCFSA calculator","group":"미국 혜택·급여","share":{"anchor":"#shareAnchor","summary":["#shareSummary"]},"next":{"href":"/aca-magi-cliff/","label":"Next: ACA MAGI cliff →","label_en":"Next: ACA MAGI cliff →"}};</script>
+<script src="/assets/looda-ux.js?v=20261218d" defer></script>
+<!-- /looda:cfg -->
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://loodatools.com/ichra-dcfsa-calc/sitemap.xml
