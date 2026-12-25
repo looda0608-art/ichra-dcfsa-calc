@@ -90,7 +90,9 @@
 
     $('iEsrpBox').innerHTML = '<h4>§4980H exposure (ALE, 50+ full-time)</h4>' +
       '<p><b>' + money(r.esrpExposure) + '</b> estimated for ' + yr + ' with ' + r.ftEmployees + ' full-time employees and ' + r.ptcCount + ' expected to claim the credit.</p>' +
-      '<p>§4980H(b): ' + money(r.esrpB) + ' per employee who gets a PTC. §4980H(a) ceiling: (' + r.ftEmployees + ' − 30) × ' + money(r.esrpA) + ' = ' + money(r.esrpCap) + '. No exposure if the offer is affordable, or below 50 full-time employees.</p>';
+      '<p>§4980H(b): ' + money(r.esrpB) + ' per employee who gets a PTC. §4980H(a) ceiling: (' + r.ftEmployees + ' − 30) × ' + money(r.esrpA) + ' = ' + money(r.esrpCap) + '. No exposure if the offer is affordable, or below 50 full-time employees.</p>' +
+      (!r.isAle ? '<p><b>Not an ALE:</b> fewer than 50 full-time employees entered, so no §4980H payment is estimated.</p>'
+        : (!r.affordable && r.safeHarborMet ? '<p><b>Safe harbor met:</b> the FPL or rate-of-pay safe harbor covers this employee share, so no §4980H(b) payment is estimated even though the household-income test fails.</p>' : ''));
 
     $('iCostBox').innerHTML = '<h4>What the contribution costs</h4>' +
       '<p><b>' + money(r.contribAnnual) + '/yr</b> — not wages: not subject to the 7.65% employer FICA, deductible, and tax-free to the employee for premiums and 213(d) medical costs.</p>' +
@@ -273,7 +275,8 @@
     if (noGain) checks.push({ lvl: 'warn', txt: 'At this AGI the credit (' + pct(r.base.rate, 0) + ' × up to ' + money(r.cdccDollarLimit) + ' = ' + money(r.base.credit) + ') beats the DCFSA. Electing $0 keeps it.' });
     if (r.best.savings > 0.005) checks.push({ lvl: 'clear', txt: 'Recommended: elect ' + money(bestTotal) + ' — exclusion of ' + money(r.best.E) + ' saves ' + money(r.best.breakdown.fedSaved) + ' federal, ' + money(r.best.breakdown.ficaSaved) + ' FICA' + (r.stateRate > 0 ? ', ' + money(r.best.breakdown.stateSaved) + ' state' : '') + ', and gives up ' + money(r.best.breakdown.creditLost) + ' of care credit.' });
     if (r.ccdRateBase === null) { /* noop */ }
-    if (r.base.rate > 0 && r.cdccDollarLimit > 0) checks.push({ lvl: 'info', txt: 'Child and dependent care credit: ' + pct(r.base.rate, 0) + ' of up to ' + money(r.cdccDollarLimit) + ' for ' + (r.persons >= 2 ? 'two or more qualifying persons' : 'one qualifying person') + ' at a ' + money(r.base.agi) + ' AGI. The dollar limit drops by every dollar excluded through the DCFSA (Form 2441 lines 27–31), so an election of ' + money(r.cdccDollarLimit) + ' or more zeroes the credit.' });
+    if (r.mfsNoCredit) checks.push({ lvl: 'info', txt: 'Married filing separately: the child and dependent care credit is generally not allowed (IRC §21(e)(2); Form 2441 box A covers the living-apart exception), so it is counted as $0 here and the DCFSA is compared with no credit.' });
+    else if (r.base.rate > 0 && r.cdccDollarLimit > 0) checks.push({ lvl: 'info', txt: 'Child and dependent care credit: ' + pct(r.base.rate, 0) + ' of up to ' + money(r.cdccDollarLimit) + ' for ' + (r.persons >= 2 ? 'two or more qualifying persons' : 'one qualifying person') + ' at a ' + money(r.base.agi) + ' AGI. The dollar limit drops by every dollar excluded through the DCFSA (Form 2441 lines 27–31), so an election of ' + money(r.cdccDollarLimit) + ' or more zeroes the credit.' });
     if (r.yourWages > r.hceThreshold || r.spouseWages > r.hceThreshold) checks.push({ lvl: 'info', txt: 'Pay above the highly compensated employee threshold (' + money(r.hceThreshold) + ' for ' + yr + '): the DCFSA must pass the 55% average benefits test, and the employer can limit HCE elections. A failed test returns the excess as taxable income.' });
     if (Math.max(r.yourWages, r.spouseWages) > r.ssWageBase) checks.push({ lvl: 'info', txt: 'A wage earner above the ' + money(r.ssWageBase) + ' Social Security wage base: the exclusion saves 1.45% Medicare (plus 0.9% additional Medicare above $200k/$250k), not 6.2% Social Security.' });
     if (r.stateRate === 0) checks.push({ lvl: 'info', txt: 'State income tax is set to 0% — enter your state\'s marginal rate to include it. Most states follow the federal exclusion; a few do not.' });
@@ -384,14 +387,37 @@
     if ($('dReset')) $('dReset').addEventListener('click', function () { applyValues(DCFSA_DEFAULT); });
     if ($('tabIchra')) $('tabIchra').addEventListener('click', function () { setTab('ichra'); });
     if ($('tabDcfsa')) $('tabDcfsa').addEventListener('click', function () { setTab('dcfsa'); });
+    /* arrow keys move between the two tabs (the inactive one has tabindex=-1) */
+    ['tabIchra', 'tabDcfsa'].forEach(function (id, i, ids) {
+      var t = $(id); if (!t) return;
+      t.addEventListener('keydown', function (ev) {
+        var k = ev.key, j = (k === 'ArrowRight' || k === 'ArrowLeft' || k === 'ArrowDown' || k === 'ArrowUp') ? 1 - i : k === 'Home' ? 0 : k === 'End' ? 1 : -1;
+        if (j < 0 || !$(ids[j])) return;
+        ev.preventDefault(); setTab(j === 0 ? 'ichra' : 'dcfsa'); $(ids[j]).focus();
+      });
+    });
+    /* in-page links to a section inside the hidden panel open that panel first */
+    Array.prototype.forEach.call(document.querySelectorAll('a[href="#dcfsa"],a[href="#dcfsa-results"],a[href="#ichra"],a[href="#ichra-results"]'), function (a) {
+      a.addEventListener('click', function () { setTab(a.getAttribute('href').indexOf('dcfsa') >= 0 ? 'dcfsa' : 'ichra'); });
+    });
+    window.addEventListener('hashchange', followHash);
     if ($('sbar')) $('sbar').addEventListener('click', function () {
       var target = activeTab === 'dcfsa' ? $('dVerdict') : $('iVerdict');
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); renderAll(); });
-  else { wire(); renderAll(); }
+  function followHash() {
+    var h = (location.hash || '').toLowerCase();
+    var tab = (h === '#dcfsa' || h === '#dcfsa-results') ? 'dcfsa' : (h === '#ichra' || h === '#ichra-results') ? 'ichra' : null;
+    if (!tab) return;
+    setTab(tab);
+    var el = document.getElementById(h.slice(1));
+    if (el && el.scrollIntoView) el.scrollIntoView();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { wire(); renderAll(); followHash(); });
+  else { wire(); renderAll(); followHash(); }
 
   /* looda-ux applies # state on load and fires input events; re-render once more after it settles */
   window.addEventListener('load', function () { setTimeout(renderAll, 120); });

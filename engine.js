@@ -162,7 +162,7 @@
     if (affordable) {
       ptcNote = 'Affordable offer: no premium tax credit for the employee or their household, whether or not they enroll.';
     } else if (fplRatio < 1) {
-      ptcNote = 'Household income is below 100% FPL. The premium tax credit normally requires at least 100% FPL (Medicaid expansion states usually route adults to Medicaid), though a lawfully present immigrant who is not eligible for Medicaid can still qualify';
+      ptcNote = 'Household income is below 100% FPL, so the premium tax credit is generally not available (Medicaid expansion states usually route adults to Medicaid). The former exception for lawfully present immigrants who are not eligible for Medicaid was repealed for 2026 and later by P.L. 119-21 §71302.';
     } else if (fplRatio > 4) {
       ptcNote = 'Household income is above 400% FPL (' + fpl400.toFixed(0) + '). The enhanced subsidy range has expired for 2026-2027, so the 400% cliff applies and no premium tax credit is available.';
     } else {
@@ -176,7 +176,11 @@
     var esrpCap = r2(Math.max(0, ft - 30) * D.esrp.a);
     var esrpPerEmployee = D.esrp.b;
     var esrpExposure = 0;
-    if (!affordable && ptcCount > 0) {
+    /* No §4980H payment below 50 full-time employees (not an ALE), and none for an employee whose
+       offer meets an affordability safe harbor, as the guide on the page states. */
+    var isAle = ft >= 50;
+    var safeHarborMet = fplSafePass || rateOfPayPass === true;
+    if (!affordable && ptcCount > 0 && isAle && !safeHarborMet) {
       esrpExposure = r2(Math.min(ptcCount * esrpPerEmployee, esrpCap));
     }
 
@@ -201,7 +205,7 @@
       fplAmt: fplAmt, fplRatio: fplRatio, fpl400: fpl400,
       slcsp: slcsp, applicPct: applPct, ptcEligible: !affordable && ptc > 0, ptc: ptc, ptcNote: ptcNote,
       ftEmployees: ft, ptcCount: ptcCount, esrpA: D.esrp.a, esrpB: D.esrp.b,
-      esrpCap: esrpCap, esrpExposure: esrpExposure,
+      esrpCap: esrpCap, esrpExposure: esrpExposure, isAle: isAle, safeHarborMet: safeHarborMet,
       ficaSaved: ficaSaved, salaryEquivalent: salaryEquivalent
     };
   }
@@ -279,7 +283,10 @@
     var dollarLimit = persons >= 2 ? D.cdcc.limit2 : D.cdcc.limit1;
     var reducedLimit = Math.max(0, dollarLimit - E);
     var earnedLimit = married ? Math.min(yourWages, spouseWages) : yourWages;
-    var creditBase = Math.max(0, Math.min(expenses, reducedLimit, earnedLimit));
+    /* Expenses reimbursed through the DCFSA cannot be claimed again for the credit (Form 2441
+       line 30: "Don't include ... any benefits shown on line 28"), so only the unreimbursed part
+       counts. Married filing separately: no credit (IRC §21(e)(2); living-apart exception aside). */
+    var creditBase = filing === 'mfs' ? 0 : Math.max(0, Math.min(expenses - E, reducedLimit, earnedLimit));
     var credit = Math.min(r2(rate * creditBase), fedTax);
     var fica = r2(ficaEmployee(year, filing, wY) + (married ? ficaEmployee(year, filing, wS) : 0));
     var state = r2(Math.max(0, stateRate) / 100 * agi);
@@ -384,7 +391,7 @@
     var margRate = marginalRate(year, filing, Math.max(0, base.agi - std));
 
     return {
-      ok: true, data: D, year: year, filing: filing, married: married,
+      ok: true, data: D, year: year, filing: filing, married: married, mfsNoCredit: filing === 'mfs',
       yourWages: yourWages, spouseWages: spouseWages, otherIncome: otherIncome,
       persons: persons, expenses: expenses,
       planCap: cap, planCapInput: planCapIn, statCap: statCap, cap: cap, earnedLimit: earnedLimit,
